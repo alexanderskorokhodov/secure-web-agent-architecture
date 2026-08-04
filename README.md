@@ -129,6 +129,26 @@ flowchart TB
 
 See the editable source in [security-boundaries.mmd](diagrams/security-boundaries.mmd).
 
+## Credential redaction before the LLM call
+
+The live page stays on the VPS, but its outbound representation is sanitized
+before it reaches the model provider. Known credential values are replaced with
+`[REDACTED_CREDENTIAL]`; credential-like form fields are masked structurally,
+including values inserted through the zero-return Credential Guard path.
+
+```mermaid
+flowchart LR
+    Page["VPS page / DOM"] --> Snapshot["Internal observation"]
+    Snapshot --> Redactor["LLM egress redaction"]
+    Guard["Credential Guard"] --> Redactor
+    Redactor --> SafePayload["Masked provider payload"]
+    SafePayload --> LLM["LLM"]
+```
+
+The real browser DOM is not rewritten. This keeps the session usable while
+ensuring the model sees a redacted representation. See the full [credential
+redaction boundary](docs/05-security-boundaries.md).
+
 ## Agent tool loop
 
 The model proposes one bounded capability at a time; the system owns secrets,
