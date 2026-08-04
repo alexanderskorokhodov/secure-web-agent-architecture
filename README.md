@@ -33,6 +33,81 @@ flowchart LR
     Gate --> Result["Truthful result"]
 ```
 
+## Task lifecycle
+
+The executor cannot mark a task complete by itself. Every terminal result passes
+through lifecycle validation and the evidence-backed completion gate.
+
+```mermaid
+stateDiagram-v2
+    [*] --> created
+    created --> queued
+    queued --> running_vps
+    running_vps --> waiting_for_human
+    waiting_for_human --> resumed_vps
+    resumed_vps --> running_vps
+    running_vps --> paused
+    paused --> resumed_vps
+    running_vps --> completed
+    running_vps --> failed
+    running_vps --> cancelled
+    waiting_for_human --> failed
+    waiting_for_human --> cancelled
+    completed --> [*]
+    failed --> [*]
+    cancelled --> [*]
+```
+
+See the editable source in [lifecycle.mmd](diagrams/lifecycle.mmd).
+
+## Human handoff and protected actions
+
+Resume after CAPTCHA or 2FA is a continuation signal. It is deliberately
+separate from typed approval for irreversible actions such as payment, booking,
+final submit, or messaging.
+
+```mermaid
+flowchart TB
+    Model["LLM / agent"] --> Proposal["Typed capability proposal"]
+    Proposal --> Policy["Server policy + preconditions"]
+    Secrets["Credential Guard"] --> Fill["Protected field fill"]
+    Human["Human in VPS Live View"] --> Resume["Resume validation"]
+    Human --> Approval["Typed sensitive approval"]
+    Policy --> Dispatch["Bounded dispatch"]
+    Fill --> Dispatch
+    Resume --> Dispatch
+    Approval --> Dispatch
+    Dispatch --> Browser["VPS browser session"]
+    Browser --> Evidence["Events + evidence"]
+    Evidence --> Gate["Completion gate"]
+```
+
+See the editable source in [security-boundaries.mmd](diagrams/security-boundaries.mmd).
+
+## Agent tool loop
+
+The model proposes one bounded capability at a time; the system owns secrets,
+policy checks, lifecycle transitions, handoff validation, and finalization.
+
+```mermaid
+sequenceDiagram
+    participant A as Agent
+    participant C as Capability registry
+    participant P as Policy layer
+    participant B as VPS browser
+    participant E as Evidence store
+
+    A->>C: Select typed capability
+    C->>P: Check owner and preconditions
+    P-->>C: Allow, deny, or request human
+    C->>B: Execute one bounded action
+    B-->>E: Observation, artifact, and event
+    E-->>A: Compact result and next facts
+    A->>A: Evaluate, repeat, or request completion
+```
+
+The complete editable diagrams are in the [diagrams directory](diagrams/).
+
 ## Read this in five minutes
 
 1. [System overview](docs/00-overview.md)
