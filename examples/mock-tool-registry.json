@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "agent_callable": [
+    "browser.navigate",
+    "browser.search",
+    "browser.search_assist",
+    "browser.click",
+    "browser.fill_public",
+    "browser.scroll",
+    "browser.wait",
+    "browser.extract",
+    "browser.screenshot",
+    "browser.open_tab",
+    "browser.back",
+    "auth.inspect",
+    "auth.open_login",
+    "auth.submit_credentials",
+    "auth.verify_session",
+    "task.done"
+  ],
+  "system_owned": [
+    "credential_guard.resolve_handle",
+    "credential_guard.fill_secret",
+    "manual_handoff.open",
+    "manual_handoff.validate_resume",
+    "approval.request",
+    "artifact.save",
+    "audit.emit"
+  ]
+}

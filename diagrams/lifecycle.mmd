@@ -1,0 +1,18 @@
+stateDiagram-v2
+    [*] --> created
+    created --> queued
+    queued --> running_vps
+    running_vps --> waiting_for_human
+    waiting_for_human --> resumed_vps
+    resumed_vps --> running_vps
+    running_vps --> paused
+    paused --> resumed_vps
+    running_vps --> completed
+    running_vps --> failed
+    running_vps --> cancelled
+    waiting_for_human --> failed
+    waiting_for_human --> cancelled
+    completed --> [*]
+    failed --> [*]
+    cancelled --> [*]
+

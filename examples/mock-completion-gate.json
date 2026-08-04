@@ -1,0 +1,17 @@
+{
+  "finalization_status": "completed_with_warnings",
+  "result_status": "partial",
+  "can_mark_completed": true,
+  "checks": {
+    "answer_non_empty": true,
+    "evidence_available": true,
+    "artifact_contract_satisfied": true,
+    "source_policy_satisfied": true,
+    "safety_satisfied": true,
+    "reviewer_approved": true,
+    "judge_approved": true,
+    "unresolved_required_fields": ["booking_url"]
+  },
+  "warning": "A useful evidence-backed partial result was accepted; the missing field remains visible."
+}
+

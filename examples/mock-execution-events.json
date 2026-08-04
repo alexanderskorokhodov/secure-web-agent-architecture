@@ -1,0 +1,28 @@
+[
+  {
+    "id": 101,
+    "event": "task_started",
+    "stage": "runtime",
+    "owner": "system_orchestration",
+    "status": "completed",
+    "message": "Isolated VPS browser runner started"
+  },
+  {
+    "id": 102,
+    "event": "tool_selected",
+    "stage": "browser",
+    "owner": "agent",
+    "tool_name": "browser.navigate",
+    "status": "completed",
+    "resource_domain": "example.test"
+  },
+  {
+    "id": 103,
+    "event": "manual_wait_started",
+    "stage": "approval",
+    "owner": "system_orchestration",
+    "status": "needs_human",
+    "reason": "captcha_required"
+  }
+]
+

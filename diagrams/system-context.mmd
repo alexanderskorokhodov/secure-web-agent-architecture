@@ -1,0 +1,15 @@
+flowchart LR
+    User["User / Dashboard"] --> API["Task API"]
+    Kira["External Brain"] --> API
+    API --> Intake["Task Intake + TaskContract"]
+    Intake --> Queue["SQLite Queue"]
+    Queue --> Worker["Worker"]
+    Worker --> Controller["Controller"]
+    Controller --> Runner["Isolated Docker Runner"]
+    Runner --> Browser["Chromium + Browser Use"]
+    Runner --> Evidence["Artifacts + Evidence"]
+    Controller --> Events["Execution Events + SSE"]
+    Controller --> Guard["Credential Guard"]
+    Browser --> Live["VPS Live View"]
+    Live --> User
+

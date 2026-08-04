@@ -1,0 +1,35 @@
+sequenceDiagram
+    participant U as User
+    participant A as API
+    participant I as Intake
+    participant Q as Queue
+    participant W as Worker
+    participant R as Runner
+    participant B as Browser Agent
+    participant G as Credential Guard
+    participant H as Live View
+    participant F as Finalizer
+
+    U->>A: Submit task
+    A->>I: Build TaskContract
+    I-->>A: Safe task context + handles
+    A->>Q: Enqueue
+    Q->>W: Atomic claim
+    W->>R: Start isolated container
+    R->>B: Start bounded browser loop
+    loop Observe / decide / execute
+        B->>B: Observe page and update evidence
+        alt Normal login required
+            B->>G: Request guarded credential fill
+            G-->>B: Protected input completed
+        else Human-only challenge
+            B->>H: Retain browser and request human help
+            U->>H: Resolve blocker
+            U->>R: Resume
+            R->>B: Passive validation and continuation
+        end
+    end
+    B->>F: Candidate result
+    F->>F: Reviewer + judge + completion gates
+    F-->>A: Answer, artifacts, and lifecycle result
+

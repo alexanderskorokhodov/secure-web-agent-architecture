@@ -1,0 +1,20 @@
+{
+  "task_id": "task_demo_001",
+  "title": "Compare synthetic travel options",
+  "status": "waiting_for_human",
+  "execution_depth": "standard",
+  "current_stage": "manual_handoff",
+  "current_owner": "human_control",
+  "blocker": {
+    "type": "captcha_required",
+    "reason": "A visible security challenge requires user interaction",
+    "resume_supported": true
+  },
+  "source_policy": {
+    "target_domain": "example.test",
+    "allow_external_sources": false
+  },
+  "safe_credential_handles": ["travel-account"],
+  "raw_credentials_in_payload": false
+}
+

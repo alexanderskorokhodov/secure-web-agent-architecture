@@ -1,0 +1,14 @@
+flowchart TB
+    Request["Task request"] --> Contract["Safe TaskContract"]
+    Request --> Store["Task-scoped temporary secret storage"]
+    Contract --> Model["Planner / LLM context\nhandles only"]
+    Store --> Guard["Credential Guard"]
+    Guard --> Protected["One protected browser fill"]
+    Model --> Proposal["Tool proposal"]
+    Proposal --> Policy["Source + action policy"]
+    Policy --> Dispatch["Bounded dispatch"]
+    Protected --> Dispatch
+    Human["Human operator"] --> Approval["Typed sensitive approval"]
+    Approval --> Dispatch
+    Dispatch --> Browser["VPS browser session"]
+
