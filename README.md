@@ -19,6 +19,20 @@ Mermaid diagrams, and synthetic examples that can be safely shared publicly.
 - Bounded graph-first deep research
 - Auditable execution events, artifacts, and recovery
 
+## Architecture at a glance
+
+```mermaid
+flowchart LR
+    User["User / Dashboard"] --> API["Task API"]
+    API --> Contract["TaskContract"]
+    Contract --> Queue["Durable queue"]
+    Queue --> Runner["Isolated VPS runner"]
+    Runner --> Browser["Chromium + Browser Use"]
+    Browser --> Evidence["Evidence + artifacts"]
+    Evidence --> Gate["Completion gate"]
+    Gate --> Result["Truthful result"]
+```
+
 ## Read this in five minutes
 
 1. [System overview](docs/00-overview.md)
@@ -35,6 +49,8 @@ evidence collection, and finalization without connecting to a real backend.
 
 See [React interactive mock specification](docs/12-react-interactive-mock.md).
 
+For resume-ready project framing, see [Resume positioning](docs/13-resume-positioning.md).
+
 ## Public/private boundary
 
 This repository does not include production source code, browser profiles,
@@ -45,4 +61,3 @@ unredacted runtime traces.
 
 Architecture case study and portfolio documentation. It is not an installable
 runtime or an open-source distribution of the production agent.
-
